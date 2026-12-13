@@ -1,0 +1,375 @@
+/* ---------- Variables ---------- */
+:root {
+  --ocean: #0b2b3a;
+  --lagoon: #1e8a8a;
+  --sun: #f2b544;
+  --mist: #eef4f5;
+  --ink: #1d2b32;
+  --white: #ffffff;
+
+  --font-heading: "DM Serif Display", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+
+  --radius: 14px;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  line-height: 1.6;
+  background: var(--white);
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-bottom: 0.5rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--sun);
+  color: var(--ocean);
+  font-weight: 700;
+  padding: 0.85rem 1.6rem;
+  border: 2px solid var(--sun);
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn:hover {
+  background: var(--ocean);
+  color: var(--white);
+  border-color: var(--ocean);
+}
+
+.btn-small {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.95rem;
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--ocean);
+  color: var(--ocean);
+}
+
+.btn-outline:hover {
+  background: var(--ocean);
+  color: var(--white);
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background: rgba(11, 43, 58, 0.85);
+  backdrop-filter: blur(8px);
+  color: var(--white);
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  font-weight: 500;
+}
+
+.nav a:not(.btn):hover {
+  color: var(--sun);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 6rem 5% 4rem;
+  color: var(--white);
+  background:
+    linear-gradient(90deg, rgba(11, 43, 58, 0.85) 0%, rgba(11, 43, 58, 0.2) 70%),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=80")
+    center / cover no-repeat;
+}
+
+.hero-content {
+  max-width: 560px;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  margin-bottom: 1.2rem;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  margin-bottom: 2rem;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 5rem 5%;
+}
+
+.section-tint {
+  background: var(--mist);
+}
+
+.section-dark {
+  background: var(--ocean);
+  color: var(--white);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-intro {
+  margin-bottom: 2.5rem;
+  max-width: 55ch;
+}
+
+/* ---------- Grid & cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  position: relative;
+  height: 340px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.card img {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.4s;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.5rem;
+  color: var(--white);
+  background: linear-gradient(transparent, rgba(11, 43, 58, 0.9));
+}
+
+.card-body h3 {
+  font-size: 1.7rem;
+}
+
+.card-body p {
+  font-size: 0.95rem;
+}
+
+/* ---------- Packages ---------- */
+.package {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: var(--radius);
+  border: 1px solid #d5e2e5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.package-featured {
+  border: 2px solid var(--lagoon);
+  background: var(--white);
+}
+
+.package h3 {
+  font-size: 1.7rem;
+}
+
+.package-meta {
+  color: var(--lagoon);
+  font-weight: 700;
+}
+
+.price {
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  color: var(--ocean);
+}
+
+.package ul {
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.package li {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--mist);
+}
+
+.package .btn {
+  text-align: center;
+}
+
+/* ---------- Why us ---------- */
+.why {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.why img {
+  height: 420px;
+  border-radius: var(--radius);
+}
+
+.why-list {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1.2rem;
+}
+
+.why-list strong {
+  display: block;
+  color: var(--lagoon);
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.contact p {
+  margin: 0.8rem 0;
+}
+
+.contact-info {
+  color: var(--sun);
+  font-weight: 700;
+}
+
+.form {
+  display: grid;
+  gap: 0.5rem;
+  background: var(--white);
+  color: var(--ink);
+  padding: 2rem;
+  border-radius: var(--radius);
+}
+
+.form label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.form input,
+.form textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.75rem;
+  margin-bottom: 0.6rem;
+  border: 1px solid #c3d3d7;
+  border-radius: 8px;
+}
+
+.form button {
+  margin-top: 0.5rem;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: #071c27;
+  color: #9db4bd;
+  text-align: center;
+  padding: 1.5rem 5%;
+  font-size: 0.9rem;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  .nav a:not(.btn) {
+    display: none;
+  }
+
+  .why,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+
+  .why img {
+    height: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card img {
+    transition: none;
+  }
+}
